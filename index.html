@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght@100..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="animation.css">
   <script defer src="rates-fallback.js"></script>
   <script defer src="app.js"></script>
 </head>
@@ -38,7 +39,38 @@
           <div class="amount-box"><label for="amount">Miktar</label><div class="amount-row"><input id="amount" type="text" inputmode="decimal" value="1.000" autocomplete="off" aria-describedby="amount-help"><span id="amount-code">USD</span></div><div class="amount-helper" id="amount-help">Çevirmek istediğiniz tutarı girin</div></div>
           <div class="currency-row"><div class="currency-field"><span class="field-label">Şu birimden</span><div class="dropdown" id="from-dropdown"></div></div><button class="swap-button" id="swap" type="button" aria-label="Para birimlerini yer değiştir"><span class="material-symbols-outlined">swap_horiz</span></button><div class="currency-field"><span class="field-label">Şu birime</span><div class="dropdown" id="to-dropdown"></div></div></div>
           <div class="result-area"><div class="result-copy"><span class="result-label">DÖNÜŞTÜRÜLEN TUTAR</span><div class="result-line"><strong id="result">—</strong><span id="result-code">TRY</span><button class="copy-button" id="copy" type="button" aria-label="Sonucu kopyala" title="Sonucu kopyala"><span class="material-symbols-outlined">content_copy</span></button></div><div class="rate-line" id="rate-line">Kur hesaplanıyor...</div></div><button class="convert-button" id="convert" type="button">Çevir <span class="material-symbols-outlined">arrow_forward</span></button></div>
-          <div class="loading-overlay" id="loading" aria-live="polite" hidden><div class="loading-content"><div class="coin">₺</div><div class="loading-text">Para çevriliyor<span class="loading-dots">...</span></div><div class="road"><div class="car"><span class="material-symbols-outlined">directions_car</span><i></i><i></i></div></div></div></div>
+          <div class="loading-overlay" id="loading" role="status" aria-live="polite" hidden>
+            <div class="loading-content">
+              <div class="loading-scene" aria-hidden="true">
+                <div class="scene-glow"></div>
+                <div class="scene-orbit scene-orbit-one"></div><div class="scene-orbit scene-orbit-two"></div>
+                <div class="scene-star star-one">✦</div><div class="scene-star star-two">✦</div><div class="scene-star star-three">✧</div>
+                <div class="coin-float"><div class="coin-3d"><div class="coin-face coin-front"><span>₺</span></div><div class="coin-face coin-back"><span>₺</span></div></div></div>
+                <div class="road-stage"><div class="road-surface"><div class="road-lines"></div></div></div>
+                <div class="car-stage">
+                  <svg class="car-illustration" viewBox="0 0 190 82" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="car-paint" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#edffac"/><stop offset=".48" stop-color="#c4ed61"/><stop offset="1" stop-color="#759c37"/></linearGradient>
+                      <linearGradient id="car-glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b5d8cf"/><stop offset="1" stop-color="#35534c"/></linearGradient>
+                      <linearGradient id="wheel-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e3ebd4"/><stop offset="1" stop-color="#647364"/></linearGradient>
+                    </defs>
+                    <ellipse cx="96" cy="74" rx="78" ry="5" fill="#050a08" opacity=".5"/>
+                    <path d="M20 50c3-5 10-8 24-11l15-15c4-4 9-6 16-6h34c10 0 15 4 24 15l25 6c10 2 17 6 18 12l1 9c0 4-4 7-9 7H24c-6 0-9-3-9-7l1-6c0-2 1-3 4-4Z" fill="url(#car-paint)" stroke="#d7f78d" stroke-width="1.5"/>
+                    <path d="M56 38 68 26c2-2 5-3 9-3h13v15H56Zm39-15h13c8 0 12 4 19 15H95V23Z" fill="url(#car-glass)" stroke="#526e52" stroke-width="1.4"/>
+                    <path d="M76 25 66 36M107 25l-8 11" stroke="#d9fff2" stroke-width="2" opacity=".35"/>
+                    <path d="M28 45c20-3 44-4 69-4h35M95 40v19m-5-13h-6" fill="none" stroke="#628337" stroke-width="1.4" opacity=".7"/>
+                    <path d="M17 56h14m128-11 11 3 2 5h-12Z" fill="#fff8bf"/><path d="M18 49h7v5h-8" fill="#fa8b69"/>
+                    <path d="M19 61h151" stroke="#415b31" stroke-width="3" opacity=".6"/>
+                    <g class="car-wheel"><circle cx="48" cy="64" r="13" fill="#151c1c" stroke="#4a584c" stroke-width="2"/><circle cx="48" cy="64" r="8" fill="url(#wheel-metal)"/><path d="M48 57v14m-7-7h14m-12-5 10 10m0-10-10 10" stroke="#59695d" stroke-width="1.5"/><circle cx="48" cy="64" r="2" fill="#ebf4dc"/></g>
+                    <g class="car-wheel"><circle cx="145" cy="64" r="13" fill="#151c1c" stroke="#4a584c" stroke-width="2"/><circle cx="145" cy="64" r="8" fill="url(#wheel-metal)"/><path d="M145 57v14m-7-7h14m-12-5 10 10m0-10-10 10" stroke="#59695d" stroke-width="1.5"/><circle cx="145" cy="64" r="2" fill="#ebf4dc"/></g>
+                  </svg>
+                </div>
+                <div class="speed-line speed-one"></div><div class="speed-line speed-two"></div><div class="speed-line speed-three"></div>
+              </div>
+              <div class="loading-text">Para çevriliyor<span class="loading-dots"><i></i><i></i><i></i></span></div>
+              <div class="loading-caption">Kurlar sizin için hesaplanıyor</div>
+            </div>
+          </div>
         </section>
         <aside class="rates-panel panel"><div class="rates-header"><div><span class="section-kicker">PİYASALARA BAKIŞ</span><h3>Popüler kurlar</h3></div><span class="rates-icon material-symbols-outlined">show_chart</span></div><p>En çok takip edilen para birimleri</p><div id="popular-list" class="popular-list"></div><div class="rates-foot"><span class="material-symbols-outlined">schedule</span><span id="updated-at">Kur bilgisi yükleniyor</span></div></aside>
       </div>

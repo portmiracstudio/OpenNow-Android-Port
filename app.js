@@ -92,7 +92,7 @@
       $('loading').hidden = true;
       const result = calculate();
       if (save) addHistory(result);
-    }, 700);
+    }, 1200);
   }
   function addHistory(result) {
     history.unshift({ from, to, amount: amountValue(), result, date: Date.now() });
