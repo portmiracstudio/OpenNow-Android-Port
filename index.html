@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101216">
+  <meta name="description" content="Dünya para birimlerini kolayca dönüştürün ve popüler döviz kurlarını takip edin.">
+  <title>kur. — Dünya para birimleri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght@100..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="rates-fallback.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#converter" aria-label="Kur ana sayfa"><span class="brand-mark"><span class="material-symbols-outlined">currency_exchange</span></span><span>kur<span class="brand-dot">.</span></span></a>
+    <div class="nav-label">MENÜ</div>
+    <nav class="side-nav" aria-label="Ana menü">
+      <a class="nav-item active" href="#converter"><span class="material-symbols-outlined">grid_view</span> Genel bakış</a>
+      <a class="nav-item" href="#converter"><span class="material-symbols-outlined">currency_exchange</span> Döviz çevirici</a>
+      <a class="nav-item" href="#markets"><span class="material-symbols-outlined">monitoring</span> Popüler kurlar</a>
+      <a class="nav-item" href="#history"><span class="material-symbols-outlined">history</span> İşlem geçmişi</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="side-note-icon"><span class="material-symbols-outlined">public</span></div><strong>Dünya cebinizde.</strong><p>Para birimleri arasında kolayca, güvenle geçiş yapın.</p><span class="side-note-footer">KURLARI KEŞFET <span class="material-symbols-outlined">arrow_outward</span></span></div>
+    <div class="sidebar-footer"><span class="material-symbols-outlined">language</span> Türkçe <span class="version">v1.0</span></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div class="breadcrumb">Sayfalar <span>/</span> <strong>Genel bakış</strong></div><div class="top-actions"><span class="top-date" id="today"></span><button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Açık temaya geç" title="Temayı değiştir"><span class="material-symbols-outlined">light_mode</span></button><div class="avatar">K</div></div></header>
+    <div class="content">
+      <section class="hero"><div><div class="eyebrow"><span class="sparkle">✳</span> DAHA AKILLI BİR DÖVİZ DENEYİMİ</div><h1>Dünyanın para birimleri,<br><span>tek bir yerde.</span></h1><p>Döviz kurlarını keşfedin, dünyayla aranızdaki mesafeyi kaldırın.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-globe"><span class="material-symbols-outlined">public</span></div><span class="float-symbol dollar">$</span><span class="float-symbol euro">€</span><span class="float-symbol yen">¥</span></div></section>
+      <div class="section-heading" id="converter"><div><span class="section-kicker">HIZLI VE KOLAY</span><h2>Döviz çevirici</h2></div><div class="status-pill" id="rate-status"><span class="status-dot"></span><span> Kurlar yükleniyor</span></div></div>
+      <div class="main-grid">
+        <section class="converter-card panel" aria-label="Döviz çevirici">
+          <div class="card-heading"><div><h3>Para birimi dönüştür</h3><p>İhtiyacınız olan kur, tam burada.</p></div><span class="card-heading-icon material-symbols-outlined">north_east</span></div>
+          <div class="amount-box"><label for="amount">Miktar</label><div class="amount-row"><input id="amount" type="text" inputmode="decimal" value="1.000" autocomplete="off" aria-describedby="amount-help"><span id="amount-code">USD</span></div><div class="amount-helper" id="amount-help">Çevirmek istediğiniz tutarı girin</div></div>
+          <div class="currency-row"><div class="currency-field"><span class="field-label">Şu birimden</span><div class="dropdown" id="from-dropdown"></div></div><button class="swap-button" id="swap" type="button" aria-label="Para birimlerini yer değiştir"><span class="material-symbols-outlined">swap_horiz</span></button><div class="currency-field"><span class="field-label">Şu birime</span><div class="dropdown" id="to-dropdown"></div></div></div>
+          <div class="result-area"><div class="result-copy"><span class="result-label">DÖNÜŞTÜRÜLEN TUTAR</span><div class="result-line"><strong id="result">—</strong><span id="result-code">TRY</span><button class="copy-button" id="copy" type="button" aria-label="Sonucu kopyala" title="Sonucu kopyala"><span class="material-symbols-outlined">content_copy</span></button></div><div class="rate-line" id="rate-line">Kur hesaplanıyor...</div></div><button class="convert-button" id="convert" type="button">Çevir <span class="material-symbols-outlined">arrow_forward</span></button></div>
+          <div class="loading-overlay" id="loading" aria-live="polite" hidden><div class="loading-content"><div class="coin">₺</div><div class="loading-text">Para çevriliyor<span class="loading-dots">...</span></div><div class="road"><div class="car"><span class="material-symbols-outlined">directions_car</span><i></i><i></i></div></div></div></div>
+        </section>
+        <aside class="rates-panel panel"><div class="rates-header"><div><span class="section-kicker">PİYASALARA BAKIŞ</span><h3>Popüler kurlar</h3></div><span class="rates-icon material-symbols-outlined">show_chart</span></div><p>En çok takip edilen para birimleri</p><div id="popular-list" class="popular-list"></div><div class="rates-foot"><span class="material-symbols-outlined">schedule</span><span id="updated-at">Kur bilgisi yükleniyor</span></div></aside>
+      </div>
+      <section id="markets" class="market-section"><div class="section-heading compact"><div><span class="section-kicker">KEŞFETMEYE BAŞLAYIN</span><h2>Bir bakışta piyasalar</h2></div><span class="section-hint">Bir kur seçin <span class="material-symbols-outlined">arrow_downward</span></span></div><div class="market-grid" id="market-grid"></div></section>
+      <section id="history" class="history-section"><div class="section-heading compact"><div><span class="section-kicker">SİZİN İÇİN</span><h2>Son işlemler</h2></div><button class="clear-button" id="clear-history" type="button">Geçmişi temizle <span class="material-symbols-outlined">arrow_forward</span></button></div><div class="history-card panel" id="history-list"></div></section>
+      <footer class="footer"><span>© 2026 kur. Dünyaya açılan küçük bir pencere.</span><span>Sevgiyle, her yerde. <span class="material-symbols-outlined">favorite</span></span></footer>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>
